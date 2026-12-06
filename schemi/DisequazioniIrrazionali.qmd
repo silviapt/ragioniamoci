@@ -1,0 +1,904 @@
+---
+title: "Risolvere una disequazione irrazionale"
+format: html
+order: 40
+---
+```{ojs}
+function schemaParabola(A, B, C) {
+  const delta = B * B - 4 * A * C;
+  const xv = -B / (2 * A);
+  const yv = A * xv * xv + B * xv + C;
+
+  let radici = [];
+  let spanX = 5;
+  if (delta > 0) {
+    const r1 = (-B - Math.sqrt(delta)) / (2 * A);
+    const r2 = (-B + Math.sqrt(delta)) / (2 * A);
+    radici = [Math.min(r1, r2), Math.max(r1, r2)];
+    spanX = Math.max(2, (radici[1] - radici[0]) * 0.9);
+  } else if (delta === 0) {
+    radici = [xv];
+  }
+
+  const xMin = radici.length ? radici[0] - spanX : xv - 4;
+  const xMax = radici.length ? radici[radici.length - 1] + spanX : xv + 4;
+  const yMax = Math.max(Math.abs(yv) * 1.4, 10);
+
+  // Calcola dove mettere i simboli "+" e "-" nei vari intervalli
+  const puntiTest = radici.length === 2
+    ? [(xMin + radici[0]) / 2, (radici[0] + radici[1]) / 2, (radici[1] + xMax) / 2]
+    : radici.length === 1
+      ? [(xMin + xv) / 2, (xv + xMax) / 2]
+      : [xv];
+
+  const segni = puntiTest.map((x) => {
+    const val = A * x * x + B * x + C;
+    return {
+      x,
+      // Sposta il testo fisicamente sopra (+0.22 * yMax) o sotto (-0.22 * yMax) rispetto all'asse y = 0
+      y: val > 0 ? yMax * 0.22 : -yMax * 0.22,
+      label: val > 0 ? "+" : "-",
+      colore: val > 0 ? "seagreen" : "crimson"
+    };
+  });
+
+  const fmt = (n) => Number.isInteger(n) ? `${n}` : n.toFixed(2);
+
+  return Plot.plot({
+    width: 280,
+    height: 160,
+    marginTop: 22,
+    marginBottom: 22,
+    marginLeft: 15,
+    marginRight: 15,
+    x: { axis: null, domain: [xMin, xMax] },
+    y: { axis: null, domain: [-yMax, yMax] },
+    marks: [
+      // 1. Asse x di riferimento
+      Plot.ruleY([0], { stroke: "#666", strokeWidth: 1.2 }),
+
+      // 2. Parabola Ax^2 + Bx + C
+      Plot.line(
+        d3.range(xMin, xMax, (xMax - xMin) / 100).map((x) => ({
+          x,
+          y: A * x * x + B * x + C
+        })),
+        { x: "x", y: "y", stroke: "steelblue", strokeWidth: 2 }
+      ),
+
+      // 3. Pallini sulle radici
+      Plot.dot(
+        radici.map((x) => ({ x, y: 0 })),
+        { x: "x", y: "y", fill: "black", r: 4 }
+      ),
+
+      // 4. Etichette numeriche delle radici spostate tramite coordinate x e y
+      Plot.text(
+        radici.map((x, i) => ({
+          x: radici.length === 2 ? (i === 0 ? x - spanX * 0.28 : x + spanX * 0.28) : x,
+          y: A > 0 ? -yMax * 0.22 : yMax * 0.22,
+          label: fmt(x)
+        })),
+        {
+          x: "x",
+          y: "y",
+          text: "label",
+          fontSize: 12,
+          fontWeight: "bold",
+          fill: "black"
+        }
+      ),
+
+      // 5. Segni "+" e "-" posizionati tramite la coordinata y calcolata
+      Plot.text(segni, {
+        x: "x",
+        y: "y",
+        text: "label",
+        fontSize: 16,
+        fontWeight: "bold",
+        fill: "colore"
+      })
+    ]
+  });
+}
+```
+```{ojs}
+function schemaSistema(righe, { width = 500 } = {}) {
+  // 1. Raccoglie e ordina tutti i valori unici
+  const valoriSet = new Set();
+  righe.forEach((riga) => {
+    riga.elementi.forEach((el) => {
+      if (el.tipo === "punto") valoriSet.add(el.x);
+      if (el.tipo === "intervallo") {
+        if (el.da !== -Infinity) valoriSet.add(el.da);
+        if (el.a !== Infinity) valoriSet.add(el.a);
+      }
+    });
+  });
+  const valori = Array.from(valoriSet).sort((a, b) => a - b);
+
+  // Mappa ogni valore numerico su una posizione visiva equidistante (1, 2, 3, ...)
+  const posX = (v) => {
+    if (v === -Infinity) return 0;
+    if (v === Infinity) return valori.length + 1;
+    return valori.indexOf(v) + 1;
+  };
+
+  // 2. Calcola le zone comuni (intersezione matematica reale)
+  const contiene = (riga, x, includeEstremi = true) =>
+    riga.elementi.some((el) => {
+      if (el.tipo === "punto") return includeEstremi && x === el.x;
+      const okSx = el.da === -Infinity || (el.incDa && includeEstremi ? x >= el.da : x > el.da);
+      const okDx = el.a === Infinity || (el.incA && includeEstremi ? x <= el.a : x < el.a);
+      return okSx && okDx;
+    });
+
+  const xStart = 0;
+  const xEnd = valori.length + 1;
+
+  // Fasce arancioni tra punti consecutivi
+  const puntiConEstremi = [-Infinity, ...valori, Infinity];
+  const fasceIntervallo = [];
+  for (let i = 0; i < puntiConEstremi.length - 1; i++) {
+    const a = puntiConEstremi[i];
+    const b = puntiConEstremi[i + 1];
+    const mid = a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2;
+    if (righe.every((r) => contiene(r, mid, false))) {
+      fasceIntervallo.push({ x1: posX(a), x2: posX(b) });
+    }
+  }
+
+  // Barre arancioni per singoli punti isolati comuni
+  const fascePunto = valori
+    .filter(
+      (v) =>
+        righe.every((r) => contiene(r, v, true)) &&
+        !fasceIntervallo.some((f) => posX(v) >= f.x1 && posX(v) <= f.x2)
+    )
+    .map((v) => posX(v));
+
+  // 3. Prepara segmenti e pallini usando le posizioni equidistanti
+  const n = righe.length;
+  const yTop = 0;
+  const yBottom = -(n + 0.6);
+
+  const segmenti = [];
+  const pallini = [];
+  righe.forEach((riga, idx) => {
+    const y = -(idx + 1);
+    riga.elementi.forEach((el) => {
+      if (el.tipo === "punto") {
+        pallini.push({ x: posX(el.x), y, pieno: true });
+      } else {
+        const x1 = posX(el.da);
+        const x2 = posX(el.a);
+        segmenti.push({ x1, x2, y });
+        if (el.da !== -Infinity) pallini.push({ x: x1, y, pieno: !!el.incDa });
+        if (el.a !== Infinity) pallini.push({ x: x2, y, pieno: !!el.incA });
+      }
+    });
+  });
+
+  return Plot.plot({
+    width,
+    height: 75 + n * 42,
+    marginTop: 28,
+    marginBottom: 15,
+    marginLeft: 105,
+    marginRight: 35,
+    x: { axis: null, domain: [-0.4, xEnd + 0.5] },
+    y: { axis: null, domain: [yBottom, 0.9] },
+    marks: [
+      // Fasce arancioni (intervalli comuni)
+      Plot.rect(fasceIntervallo, {
+        x1: "x1", x2: "x2", y1: yBottom, y2: yTop,
+        fill: "orange", fillOpacity: 0.25
+      }),
+      // Barre arancioni (punti isolati comuni)
+      Plot.link(fascePunto.map((px) => ({ x: px, y1: yBottom, y2: yTop })), {
+        x1: "x", y1: "y1", x2: "x", y2: "y2",
+        stroke: "orange", strokeWidth: 4, strokeOpacity: 0.45
+      }),
+      // Guide verticali tratteggiate sui valori
+      Plot.link(valori.map((v) => ({ x: posX(v), y1: yBottom, y2: yTop })), {
+        x1: "x", y1: "y1", x2: "x", y2: "y2",
+        stroke: "#bbb", strokeDasharray: "3,3"
+      }),
+      // Retta reale in alto (senza tacche!)
+      Plot.link([{ x1: xStart, y1: yTop, x2: xEnd, y2: yTop }], {
+        x1: "x1", y1: "y1", x2: "x2", y2: "y2",
+        stroke: "black", strokeWidth: 1.5
+      }),
+      // Puntini a sinistra, freccia e "x" a destra
+      Plot.text(
+        [
+          { x: xStart - 0.18, y: yTop + 0.05, t: "…" },
+          { x: xEnd, y: yTop, t: "▶" },
+          { x: xEnd + 0.28, y: yTop, t: "x" }
+        ],
+        { x: "x", y: "y", text: "t", fontSize: 13, fontWeight: "bold" }
+      ),
+      // Valori numerici sopra la retta
+      Plot.text(valori.map((v) => ({ x: posX(v), y: yTop + 0.45, t: String(v) })), {
+        x: "x", y: "y", text: "t", fontSize: 12, fontWeight: "bold"
+      }),
+      // Etichette delle condizioni a sinistra
+      Plot.text(
+        righe.map((r, i) => ({ x: xStart - 0.45, y: -(i + 1), t: r.etichetta })),
+        { x: "x", y: "y", text: "t", textAnchor: "end", fontSize: 12 }
+      ),
+     // Segmenti continui (condizione vera)
+      Plot.link(segmenti, {
+        x1: "x1", y1: "y", x2: "x2", y2: "y",
+        stroke: "steelblue", strokeWidth: 3
+      }),
+      // Pallini pieni e vuoti
+      Plot.dot(pallini, {
+        x: "x", y: "y",
+        fill: (d) => (d.pieno ? "steelblue" : "white"),
+        stroke: "steelblue", strokeWidth: 2, r: 4.5
+      })
+    ]
+  });
+}
+```
+
+
+
+
+Per capire come affrontare le disequazioni irrazionali, dobbiamo prima studiare la funzione $y=\sqrt(x)$.
+
+- $y=\sqrt{x}$ esiste solo se $x \geq 0$
+- $y=\sqrt{x}$ è una funzione strettamente  crescente: se $x_1 > x_2$ allora  $\sqrt{x_1} > \sqrt{x_2}$.
+
+```{ojs}
+viewof a = Inputs.range([-3, 3], { value: 0, step: 1, 
+label: "y=x+ :" })
+
+viewof k = Inputs.range([-3, 3], { value: 1, step: 1, 
+label: "k= :" })
+
+viewof segno = Inputs.radio(["<", "≤", ">", "≥"], { value: ">", label: "Disequazione:" })
+
+
+//dati
+sol = (k^2-a)  //soluzione
+
+Plot.plot({
+title: `Disequazione: √(x ${a >= 0 ? "+" : "-"} ${Math.abs(a)}) ${segno} ${k}`,  
+  width: 600,
+  height: 300,
+  marginLeft: 40,
+  marginRight: 20,  
+  x: { label: "x", grid: true, domain: [-3, 10] },
+  y: { label: "y", grid: true, domain: [-3, 10] },
+  marks: [
+    // 1. Disegna gli assi cartesiani passanti per lo zero
+    Plot.ruleY([0]), // Asse x (retta orizzontale y = 0)
+    Plot.ruleX([0]), // Asse y (retta verticale x = 0)
+
+    // 2. Segmento roro del dominio sull'asse x da (-a, 0) a (10, 0)
+    Plot.link([{ x1: -a, y1: 0, x2: 10, y2: 0 }], {
+      x1: "x1",
+      y1: "y1",
+      x2: "x2",
+      y2: "y2",
+      stroke: "gold",
+      strokeWidth: 4,
+      strokeDasharray: "5,5"
+    }),
+
+    // 3. La  curva 
+    Plot.line(
+      d3.range(-3, 10, 0.1).map((x) => ({ x, y: Math.sqrt(x + a) })),
+      { x: "x", y: "y", stroke: "steelblue", strokeWidth: 4 }
+    ),
+
+    // 4. Retta verde altezza k 
+    Plot.ruleY([k],{
+      stroke: "green",
+      strokeWidth: 4,
+    }), // Retta  y=k (retta orizzontale y =k, se a trattini strokeDasharray: "5,5"
+
+    // 5. Semiretta soluzione lungo y = k
+    Plot.link(
+      (() => {
+        const isMaggiore = segno === ">" || segno === "≥";
+        // Se k < 0: se cerchiamo > k vale tutto il dominio [-a, 10]; se cerchiamo < k nessuna soluzione []
+        if (k < 0) return [];
+        
+        // Se k >= 0: a destra dell'intersezione per >, a sinistra (fino a -a) per <
+        const xInt = k * k - a;
+        return isMaggiore
+          ? [{ x1: xInt, y1: k, x2: 10, y2: k }]
+          : [{ x1: -a, y1: k, x2: xInt, y2: k }];
+      })(),
+      {
+        x1: "x1",
+        y1: "y1",
+        x2: "x2",
+        y2: "y2",
+        stroke: "crimson",
+        strokeWidth: 4
+      }
+    ),
+
+    // Pallino giallo pieno all'inizio del dominio (-a, 0)
+    Plot.dot([{ x: -a, y: 0 }], {
+      x: "x",
+      y: "y",
+      fill: "gold",        // Giallo pieno ben visibile su sfondo bianco
+      stroke: "goldenrod", // Bordino leggermente più scuro per definirlo bene
+      strokeWidth: 1.5,
+      r: 5
+    }),
+
+    
+    // 6. Pallino sull'intersezione (pieno se ≤ o ≥, vuoto se < o >)
+    Plot.dot(
+      k >= 0 ? [{ x: k * k - a, y: k }] : [],
+      {
+        x: "x",
+        y: "y",
+        fill: (segno === "≤" || segno === "≥") ? "crimson" : "white",
+        stroke: "crimson",
+        strokeWidth: 2.5,
+        r: 5
+      }
+    ),
+
+    // Pallino giallo pieno sull'estremo sinistro (-a, k) solo se k >= 0 e segno è < o ≤
+    Plot.dot(
+      (k >= 0 && (segno === "<" || segno === "≤")) ? [{ x: -a, y: 0 }] : [],
+      {
+        x: "x",
+        y: "y",
+        fill: "crimson",
+        stroke: "white",
+        strokeWidth: 1.5,
+        r: 5
+      }
+    ),
+   
+  ]
+})
+
+
+Plot.plot({
+  title: `Disequazione associata: x ${a >= 0 ? "+" : "-"} ${Math.abs(a)} ${segno} ${k * k}`,
+  width: 600,
+  height: 300,
+  marginLeft: 40,
+  marginRight: 20,
+  x: { label: "x", grid: true, domain: [-3, 10] },
+  y: { label: "y", grid: true, domain: [-3, 16] }, // Arriva a 16 perché se k=4, k^2=16!
+  marks: [
+    // 1. Assi cartesiani
+    Plot.ruleY([0]),
+    Plot.ruleX([0]),
+
+    // 2. La retta y = x + a (tracciata su tutto il dominio [-3, 10])
+    Plot.line(
+      [
+        { x: -3, y: -3 + a },
+        { x: 10, y: 10 + a }
+      ],
+      { x: "x", y: "y", stroke: "steelblue", strokeWidth: 4 }
+    ),
+
+    // 3. La retta orizzontale y = k^2
+    Plot.ruleY([k * k], {
+      stroke: "green",
+      strokeWidth: 4,
+    }),
+
+    
+    // 3: Semiretta nera soluzione lungo y = k^2 (solo se k >= 0 e rispettando x >= -a)
+    Plot.link(
+      (() => {
+        if (k < 0) return []; // Se k < 0 nessuna soluzione per la disequazione irrazionale
+
+        const isMaggiore = segno === ">" || segno === "≥";
+        const xInt = k * k - a;
+        return isMaggiore
+          ? [{ x1: xInt, y1: k * k, x2: 10, y2: k * k }]
+          : [{ x1: -3, y1: k * k, x2: xInt, y2: k * k }];
+      })(),
+      {
+        x1: "x1",
+        y1: "y1",
+        x2: "x2",
+        y2: "y2",
+        stroke: "black",
+        strokeWidth: 2,
+      }
+    ),
+
+    // 4. Pallino rosso sull'intersezione (k^2 - a, k^2)
+    Plot.dot([{ x: k * k - a, y: k * k }], {
+      x: "x",
+      y: "y",
+      fill: (segno === "≤" || segno === "≥") ? "black" : "white",
+      stroke: "black",
+      strokeWidth: 2.5,
+      r: 5
+    }),
+
+
+   // 2. Segmento nero del dominio sull'asse x da (-a, 0) a (10, 0)
+    Plot.link([{ x1: -a, y1: 0, x2: 10, y2: 0 }], {
+      x1: "x1",
+      y1: "y1",
+      x2: "x2",
+      y2: "y2",
+      stroke: "black",
+      strokeWidth: 4,
+    }),
+
+
+  // Pallino nero pieno all'inizio del dominio (-a, 0)
+    Plot.dot([{ x: -a, y: 0 }], {
+      x: "x",
+      y: "y",
+      fill: "black",
+      stroke: "black",
+      strokeWidth: 1.5,
+      r: 5
+    }),
+
+   //Disegno il rettangolo arancione
+   // Rettangolo arancione che evidenzia l'intersezione tra dominio (y=0) e condizione (y=k^2)
+    Plot.rect(
+      (() => {
+        if (k < 0) return []; // Nessuna soluzione per k < 0
+
+        const isMaggiore = segno === ">" || segno === "≥";
+        const xInt = k * k - a;
+        return isMaggiore
+          ? [{ x1: xInt, x2: 10, y1: 0, y2: k * k }]
+          : [{ x1: -a, x2: xInt, y1: 0, y2: k * k }];
+      })(),
+      {
+        x1: "x1",
+        x2: "x2",
+        y1: "y1",
+        y2: "y2",
+        fill: "orange",
+        fillOpacity: 0.25 // Semitrasparente così lascia leggere griglia, rette e pallini!
+      }
+    ),
+  ]
+})
+```
+
+## Disequazione $\sqrt{A(x)} \lesseqgtr k$ con $k$ costante
+
+Ciò significa che se confronto la radice di un'espressione con una costante $k$, posso studiare:
+
+$$A(x) > k 
+\begin{cases}
+k > 0 & A(x) > k^2  \\ 
+k  = 0      &  \forall x \in \mathbb{D} - \{x_1\}  \text{ con } A(x_1) = 0 \\
+k < 0       & \forall x \in \mathbb{D}
+\end{cases}$$
+
+
+$$A(x) = k 
+\begin{cases}
+k > 0 & A(x) = k^2 \text{ in }   \mathbb{D}\\ 
+k  = 0      &  A(x_1) = 0  \\
+k < 0       & \nexists x \in \mathbb{R}
+\end{cases}$$
+
+$$A(x) < k 
+\begin{cases}
+k > 0  & A(x) < k^2 \text{ in }  \mathbb{D} \\ 
+k  = 0 &  A(x) < 0   \text{ in } \mathbb{D}\\
+k < 0  & \nexists x \in \mathbb{R}
+\end{cases}$$
+
+Cosa significa in $\mathbb{D}$? Significa che una soluzione (o un intervallo di soluzioni) deve verificare sia la condizione indicata, che la condizione di esistenza della radice cioè $A(x) > 0$.  Si indica con la parentesi graffa. 
+
+Per $k>0$ e $A(x) < k$:
+$$
+\begin{cases}
+A(x) <k^2 \\
+A(x)  \geq 0 
+\end{cases}
+$$
+
+Invece per $k>0$ e $A(x) > k$:
+$$
+\begin{cases}
+A(x) >k^2 \\
+\color{lightgray}{A(x) \geq 0} 
+\end{cases}
+$$
+La seconda disequazione è inutile perché $k^2$ è sicuramente maggiore di 0.
+
+::: {.callout-tip collapse="true"}
+## Esempio: $\sqrt{x^2 - 16}> 3$
+
+In questo caso 
+ 
+- $A(x)=x^2-16$
+-  il segno è  >
+- $k=3>0$. 
+ 
+ Dallo schema deduciamo che dobbiamo risolvere il sistema:
+
+$$\begin{cases} 
+\color{gray}{x^2-16 \geq 0} \\
+x^2-16 > 3^2
+\end{cases}$$
+
+Come si vede, la prima disequazione non è necessaria.
+
+$$x^2-16 > 9$$
+Studio l'equazione associata:
+$$x^2 = 9+16$$
+$$x^2 = 25$$
+$$x= 5 \lor x=-5$$
+
+```{ojs}
+schemaParabola(1, 0, -25)
+```
+Il risultato è quindi:
+$$x < -5 \lor x> 5$$
+:::
+
+:::: {.callout-tip collapse="true"}
+## Esempio: $\sqrt{x^2 +x} < 2\sqrt{3}$
+
+$$\begin{cases} 
+x^2 +x \geq 0 \\
+x^2 +x < (2\sqrt{3})^2
+\end{cases}$$
+Per la prima, 
+$$x^2 +x \geq 0$$
+prima studio l'equazione associata:
+$$x^2 +x = 0$$
+$$x (x +1) = 0$$
+$$x=0 \land x=-1$$
+```{ojs}
+schemaParabola(1, 1, 0)
+```
+$$\color{blue}{x \leq -1 \lor x  \geq 0}$$
+Per la seconda, 
+$$x^2 +x  < 12$$
+studio ancora l'equazione associata:
+$$x^2 +x  = 12$$
+$$x^2 +x -12 = 0$$
+$$\Delta = 1^2-4 \cdot 1 \cdot (-12)=1+48= 49$$
+$$x_1= \frac{-1+\sqrt{49}}{2}= \frac{-1+7}{2}=3$$
+$$x_2= \frac{-1-\sqrt{49}}{2}= \frac{-1-7}{2}=-4$$
+```{ojs}
+schemaParabola(1, 1, -12)
+```
+ $$\color{blue}{x<-4 \lor x >3}$$
+
+Adesso, trovo l'intersezione fra i risultati:
+    $$\begin{cases}
+    x \leq -1 \lor x  \geq 0\\
+    x<-4 \lor x >3
+    \end{cases}$$
+```{ojs}
+schemaSistema([
+  {
+    etichetta: "x < -1 ∨ x > 0",
+    elementi: [
+      { tipo: "intervallo", da: -Infinity, a: -1, incA: true },
+      { tipo: "intervallo", da: 0, a: Infinity, incDa: true }
+    ]
+  },
+  {
+    etichetta: "-4 < x < 3",
+    elementi: [
+      { tipo: "intervallo", da: -4, a: 3, incDa: false, incA: false }
+    ]
+  }
+])
+```
+
+Il risultato finale sarà 
+    $$-4<x \leq-1 \lor 0 \leq x <3$$
+
+:::
+
+
+
+## Disequazione $\sqrt{A(x)} > B(x)$
+
+Se $B(x) < 0$, l'equazione è sempre soddisfatta, quindi tutte le soluzioni del sistema:
+$$
+\begin{cases}
+B(x) <0 \\
+A(x)  \geq 0 
+\end{cases}
+$$
+sono soluzione.
+
+Se $B(x) \geq 0$,  anche il risultato di questo sistema è soluzione:
+
+$$
+\begin{cases}
+B(x) \geq 0 \\
+\color{lightgray}{A(x) \geq 0}  \\
+A(x) > B(x)^2
+\end{cases}
+$$
+
+Mettendo tutto insieme: 
+$$
+\begin{cases}
+B(x) < 0 \\
+A(x)  \geq 0 
+\end{cases}
+\lor
+\begin{cases}
+B(x)  \geq 0 \\
+A(x) > B(x)^2
+\end{cases}
+$$
+
+::: {.callout-tip collapse="true"}
+## Esempio: $\sqrt{4-x^2} > 2x+4$
+
+In questo caso:
+
+- $A(x) =4-x^2$;
+
+- Il segno è >;
+
+- $B(x) =2x+4$.
+
+Quindi dobbiamo prima cercare la zona nella quale $B(x) < 0$, ma $x$ appartiene al dominio:
+$$
+\begin{cases}
+2x+4 <0 \\
+4-x^2 \geq 0
+\end{cases}
+$$
+
+La prima è un'equazione di primo grado:
+$$\begin{align*}
+ 2x+4&< 0\\
+  2x&< -4\\
+ \frac{2x}{2}&< -\frac{4}{2}\\
+  x&< -2
+\end{align*}
+$$
+ La seconda è di secondo grado, quindi prima risolvo l'equazione associata:
+$$4 -x^2 = 0$$
+$$x =-2 \land x=2$$
+Poi risolvo la disequazione, ricordando che $a$, il coefficiente di $x^2$ è negativo:
+```{ojs}
+schemaParabola(-1, 0, 4)
+```
+$$-2 \leq x \leq 2$$
+Quindi, facendo l'intersezione fra gli intervalli:
+ $$
+\begin{cases}
+ x< -2 \\
+-2 \leq x \leq 2
+\end{cases}
+$$
+
+```{ojs}
+schemaSistema([
+  {
+    etichetta: "x < -2 ",
+    elementi: [
+      { tipo: "intervallo", da: -Infinity, a: -2, incA: false },
+    ]
+  },
+  {
+    etichetta: "-2 ≤ x ≤ 2",
+    elementi: [
+      { tipo: "intervallo", da: -2, a: 2, incDa: true, incA: true }
+    ]
+  }
+])
+```
+Quindi non ci sono soluzioni (-2 appartiene solo al secondo intervallo).
+
+Dobbiamo investigare poi quando il termine destro è maggiore di 0, ma il termine sinistro è maggiore di esso. 
+
+ $$
+\begin{cases}
+ 2x+4 \geq 0\\
+4-x^2 > (2x+4)^2
+\end{cases}
+$$
+
+Dalla discussione di prima:
+$$ 2x+4 \geq 0 \implies x \geq -2$$
+
+Le seconda disequazione
+\begin{align*}
+ 4-x^2&>\left(2x+4\right)^2\\
+ 4-x^2&>4x^2+16x+16\\
+  +4-x^2-4x^2&>16x+16\\
+ 4-5x^2&>16x+16\\
+-16x -5x^2+4 &>16\\
+  -16x-5x^2+4-16&>0\\
+ -16x-5x^2-12&>0\\
+ 16x+5x^2+12&<0 \text{⚠️  Inversione del segno}\\
+  5x^2+16x+12&<0\\
+\end{align*}
+
+Essendo una disequazione di secondo grado, prima risolvo l'equazione associata:
+$$ 5x^2+16x+12=0 \\
+\Delta=16^2-4 \cdot 5 \cdot 12=16\\
+x=\frac{-16\pm \sqrt{16}}{10}\\
+x_1=\frac{-16+4}{10}=\frac{-12}{10}=-\frac{6}{5} \\
+x_2=\frac{-16-4}{10}=\frac{-20}{10}=-2$$
+
+Disegno il grafico($-\frac{6}{5}=-1,20$ nella rappresentazione grafica)):
+```{ojs}
+schemaParabola(5, 16, 12)
+```
+La soluzione sarà:
+$$-2 \leq x \leq -\frac{6}{5}$$
+
+Dobbiamo intersecare gli intervalli:
+$$
+\begin{cases}
+ x \geq -2\\
+-2 \leq x \leq -\frac{6}{5}
+\end{cases}
+$$
+
+```{ojs}
+schemaSistema([
+  {
+    etichetta: "x ≥ -2 ",
+    elementi: [
+      { tipo: "intervallo", da: -2 , a: Infinity, incDa: true },
+    ]
+  },
+  {
+    etichetta: "-2 ≤ x ≤ -6/5",
+    elementi: [
+      { tipo: "intervallo", da: -2, a: -1.2, incDa: true, incA: true }
+    ]
+  }
+])
+```
+
+Quindi la soluzione della disequazione, ricordando che la parte con B(x)  <0 è impossibile è:
+
+
+$$-2 \leq x \leq -\frac{6}{5}$$
+
+:::
+
+## Disequazione $\sqrt{A(x)} < B(x)$
+
+In questo caso abbiamo soluzione solo se $B(x) \geq 0$.
+$$
+\begin{cases}
+B(x) \geq 0 \\
+A(x) \geq 0 \\
+A(x) < B(x)^2
+\end{cases}
+$$
+
+::: {.callout-tip collapse="true"}
+## Esempio: $\sqrt{x+1} < 5-x$
+In questo caso:
+
+- $A(x) =x+1$;
+
+- Il segno è <;
+
+- $B(x) =5-x$.
+
+Dobbiamo studiare:
+
+- quando $A(x) \geq 0$
+   
+   $$x+1 \geq 0 \implies x \geq -1$$
+
+- quando $B(x)\geq 0$
+
+$$ 5-x \geq 0 \implies -x \geq -5 \implies x \leq 5 $$
+
+- quando $A(x) > B(x)^2$
+
+\begin{align*}
+x+1&>(5-x)^2\\
+
+x+1 &> 25-10x+x^2\\
+
+-x^2 +10x + x+1- 25& > 0\\
+
+-x^2 +11x -24& > 0\\
+
+x^2 - 11x + 24& < 0\\
+
+
+\end{align*}
+
+Essendo un'equazione di primo grado, studio prima l'equazione associata:
+$$x^2 -11x +24 = 0$$
+
+$$\Delta =11^2-4\cdot 1\cdot -24 = 121 -96 = 25$$
+$$x_{1,2}=\frac{11\pm \sqrt{25}}{2\cdot 1}$$
+
+$$x_1= \frac{11+5}{2}=\frac{16}{2} = 8$$
+
+$$x_2= \frac{11-5}{2}=\frac{6}{2} = 3$$
+
+```{ojs}
+schemaParabola(1, -11, +24)
+```
+Quindi la soluzione è 
+$$3<x<8$$
+
+Quindi la soluzione è l'intersezione
+
+$$
+\begin{cases}
+x \geq -1 \\
+x \leq 5 \\
+3<x<8
+\end{cases}
+$$
+
+```{ojs}
+schemaSistema([
+  {
+    etichetta: "x ≥ -1 ",
+    elementi: [
+      { tipo: "intervallo", da: -1 , a: Infinity, incDa: true },
+    ]
+  },
+  {
+    etichetta: "x ≤ 5 ",
+    elementi: [
+      { tipo: "intervallo", da: -Infinity , a: 5, incA: true },
+    ]
+  },
+  {
+    etichetta: "3 < x < 8",
+    elementi: [
+      { tipo: "intervallo", da: 3, a: 8, incDa: false, incA: false }
+    ]
+  }
+])
+```
+
+Quindi la soluzione è:
+
+   $$3<x \leq 5$$
+
+⚠️ il pallino del 3 è vuoto, quello del 5 pieno!
+
+
+:::
+
+## Equazione $\sqrt{A(x)} \geq B(x)$
+
+$$
+\begin{cases}
+B(x) < 0 \\
+A(x)  \geq 0 
+\end{cases}
+\lor
+\begin{cases}
+B(x)  \geq 0 \\
+A(x) \color{blue}{\geq} B(x)^2
+\end{cases}
+$$
+
+## Equazione $\sqrt{A(x)} \leq  B(x)$
+
+In questo caso abbiamo soluzione solo se $B(x) \geq 0$.
+$$
+\begin{cases}
+B(x) \geq 0 \\
+A(x) \color{blue}{\geq} 0 \\
+A(x) \leq B(x)^2
+\end{cases}
+$$

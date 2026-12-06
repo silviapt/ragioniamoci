@@ -39,7 +39,7 @@ format:
     link-external-newwindow: true # Apre automaticamente i link esterni/slide in nuove schede
     layout: max-width
     theme:
-      - cosmo
+      - sandstone
     css: styles.css
     toc: true
     html-math-method: katex
