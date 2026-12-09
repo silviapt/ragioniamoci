@@ -632,5 +632,227 @@
     "title": "Lente d’ingrandimento",
     "section": "Diagnosticare la struttura di un polinomio",
     "text": "Diagnosticare la struttura di un polinomio\nCome funziona:\n\n🔍 Dettaglio 1: Osserva il primo pezzo. Cosa ipotizzi?\n🔎 Dettaglio 2: Scopri un altro elemento. Cosa puoi escludere?\n🖼️ Quadro Completo: Conferma la struttura ed esegui la scomposizione."
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni",
+    "href": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni",
+    "title": "Equazione fratta",
+    "section": "Primo passo: condizioni di esistenza delle frazioni",
+    "text": "Primo passo: condizioni di esistenza delle frazioni\n\\[\\frac{2\\left(x-1\\right)}{x+2}=1\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni-1",
+    "href": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni-1",
+    "title": "Equazione fratta",
+    "section": "Primo passo: condizioni di esistenza delle frazioni",
+    "text": "Primo passo: condizioni di esistenza delle frazioni\n\\[\\frac{2\\left(x-1\\right)}{\\color{#ff8c00}{x+2}}=1\\]\nIn questo caso c’è una sola frazione, quindi un solo denominatore. \\(x+2\\) è già irriducibile.\n\\[x+2 \\neq 0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni-2",
+    "href": "presentazioni/eqfrac.html#primo-passo-condizioni-di-esistenza-delle-frazioni-2",
+    "title": "Equazione fratta",
+    "section": "Primo passo: condizioni di esistenza delle frazioni",
+    "text": "Primo passo: condizioni di esistenza delle frazioni\n\\[\\frac{2\\left(x-1\\right)}{\\color{#ff8c00}{x+2}}=1\\]\nIn questo caso c’è una sola frazione, quindi un solo denominatore. \\(x+2\\) è già irriducibile. \\[x+2 \\neq 0\\]\n\\[x \\neq -2\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#secondo-passo-metto-tutto-a-sinistra",
+    "href": "presentazioni/eqfrac.html#secondo-passo-metto-tutto-a-sinistra",
+    "title": "Equazione fratta",
+    "section": "Secondo passo: metto tutto a sinistra",
+    "text": "Secondo passo: metto tutto a sinistra\n\\[\\frac{2\\left(x-1\\right)}{x+2}=\\color{#ff8c00}{1}\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#secondo-passo-metto-tutto-a-sinistra-1",
+    "href": "presentazioni/eqfrac.html#secondo-passo-metto-tutto-a-sinistra-1",
+    "title": "Equazione fratta",
+    "section": "Secondo passo: metto tutto a sinistra",
+    "text": "Secondo passo: metto tutto a sinistra\n\\[\\frac{2\\left(x-1\\right)}{x+2}=\\color{#ff8c00}{1}\\] \\[\\frac{2\\left(x-1\\right)}{x+2}\\color{#ff8c00}{-1}=0\\]\nQuesto passaggio non è obbligatorio, ma voi fatelo sempre perché vi aiuterà quando farete le disequazioni."
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#terzo-passo-calcolo-lm.c.m.-1",
+    "href": "presentazioni/eqfrac.html#terzo-passo-calcolo-lm.c.m.-1",
+    "title": "Equazione fratta",
+    "section": "Terzo passo: calcolo l’m.c.m. (1)",
+    "text": "Terzo passo: calcolo l’m.c.m. (1)\n\\[\\frac{2\\left(x-1\\right)}{x+2}-1=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#terzo-passo-calcolo-lm.c.m.-2",
+    "href": "presentazioni/eqfrac.html#terzo-passo-calcolo-lm.c.m.-2",
+    "title": "Equazione fratta",
+    "section": "Terzo passo: calcolo l’m.c.m. (2)",
+    "text": "Terzo passo: calcolo l’m.c.m. (2)\n\\[\\frac{2\\left(x-1\\right)}{\\color{#ff8c00}{x+2}}-\\frac{1}{\\color{#ff8c00}{1}}=0\\]\n\\[m.c.m.(x+2; 1) = x+2\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-1",
+    "href": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-1",
+    "title": "Equazione fratta",
+    "section": "Quarto passo: riduco allo stesso denominatore (1)",
+    "text": "Quarto passo: riduco allo stesso denominatore (1)\n\\[\\frac{2\\left(x-1\\right)}{x+2}-1=0\\]\n\n\nDivido l’m.c.m per il primo denominatore e moltiplico per numeratore \\[ \\frac{{\\color{#ff8c00}{1}} \\cdot  2\\left(x-1\\right) - ...}{x+2} =0\\]\n\n\nDivido l’m.c.m per il secondo denominatore e moltiplico per numeratore \\[\\frac{1 \\cdot 2\\left(x-1\\right)-  {\\color{#ff8c00}{(x+2)}}\\cdot 1}{x+2}=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-2",
+    "href": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-2",
+    "title": "Equazione fratta",
+    "section": "Quarto passo: riduco allo stesso denominatore (2)",
+    "text": "Quarto passo: riduco allo stesso denominatore (2)\n\\[\\frac{2\\left(x-1\\right)-(x+2)}{x+2}=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-3",
+    "href": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-3",
+    "title": "Equazione fratta",
+    "section": "Quarto passo: riduco allo stesso denominatore (3)",
+    "text": "Quarto passo: riduco allo stesso denominatore (3)\n\\[\\frac{2\\left(x-1\\right)-(x+2)}{x+2}=0\\]\n\\[\\frac{2x-2-x-2}{x+2}=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-4",
+    "href": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-4",
+    "title": "Equazione fratta",
+    "section": "Quarto passo: riduco allo stesso denominatore (4)",
+    "text": "Quarto passo: riduco allo stesso denominatore (4)\n\\[\\frac{2\\left(x-1\\right)-(x+2)}{x+2}=0\\]\n\\[\\frac{2x-2-x-2}{x+2}=0\\]\n\\[\\frac{(2-1)x-2-2}{x+2}=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-5",
+    "href": "presentazioni/eqfrac.html#quarto-passo-riduco-allo-stesso-denominatore-5",
+    "title": "Equazione fratta",
+    "section": "Quarto passo: riduco allo stesso denominatore (5)",
+    "text": "Quarto passo: riduco allo stesso denominatore (5)\n\\[\\frac{2\\left(x-1\\right)-(x+2)}{x+2}=0\\]\n\\[\\frac{2x-2-x-2}{x+2}=0\\]\n\\[\\frac{(2-1)x-2-2}{x+2}=0\\]\n\\[\\frac{x-4}{x+2}=0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0",
+    "href": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0",
+    "title": "Equazione fratta",
+    "section": "Quinto: il numeratore deve essere 0",
+    "text": "Quinto: il numeratore deve essere 0\nPotete vederla in due modi:\n\nE’ una frazione. Perché una frazione (cioè una divisione) faccia 0, il numeratore (quello che sta sopra, cioè il dividendo) deve essere 0.\n\n\nSe a diviso b è uguale a 0, per forza a è uguale a 0"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0-1",
+    "href": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0-1",
+    "title": "Equazione fratta",
+    "section": "Quinto: il numeratore deve essere 0",
+    "text": "Quinto: il numeratore deve essere 0\nPotete vederla in due modi:\n\nUsi il Secondo principio di equivalenza, se moltiplichi per un numero diverso da zero (in questo caso \\(x+2\\) che è diverso da 0 per le condizioni di esistenza) l’equazione ottenute ha le stesse soluzioni di quelle di partenza (è equivalente). \\[\\cancel{x+2} \\frac{x-4}{\\cancel{x+2}}= 0 \\cdot (x+2) = 0\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0-2",
+    "href": "presentazioni/eqfrac.html#quinto-il-numeratore-deve-essere-0-2",
+    "title": "Equazione fratta",
+    "section": "Quinto: il numeratore deve essere 0",
+    "text": "Quinto: il numeratore deve essere 0\n\\[\\frac{\\color{#ff8c00}{x-4}}{x+2}=0\\]\n\\[{x\\color{#ff8c00}{-4}}=0\\]\n\\[x=\\color{#ff8c00}{4}\\]"
+  },
+  {
+    "objectID": "presentazioni/eqfrac.html#sesto-verifico-soddisfi-la-c.e",
+    "href": "presentazioni/eqfrac.html#sesto-verifico-soddisfi-la-c.e",
+    "title": "Equazione fratta",
+    "section": "Sesto: verifico soddisfi la C.E",
+    "text": "Sesto: verifico soddisfi la C.E\n\\[4 \\neq -2 \\]\n\n✓ 4 è soluzione"
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html",
+    "href": "schemi/DisequazioniIrrazionali.html",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "",
+    "text": "function schemaParabola(A, B, C) {\n  const delta = B * B - 4 * A * C;\n  const xv = -B / (2 * A);\n  const yv = A * xv * xv + B * xv + C;\n\n  let radici = [];\n  let spanX = 5;\n  if (delta &gt; 0) {\n    const r1 = (-B - Math.sqrt(delta)) / (2 * A);\n    const r2 = (-B + Math.sqrt(delta)) / (2 * A);\n    radici = [Math.min(r1, r2), Math.max(r1, r2)];\n    spanX = Math.max(2, (radici[1] - radici[0]) * 0.9);\n  } else if (delta === 0) {\n    radici = [xv];\n  }\n\n  const xMin = radici.length ? radici[0] - spanX : xv - 4;\n  const xMax = radici.length ? radici[radici.length - 1] + spanX : xv + 4;\n  const yMax = Math.max(Math.abs(yv) * 1.4, 10);\n\n  // Calcola dove mettere i simboli \"+\" e \"-\" nei vari intervalli\n  const puntiTest = radici.length === 2\n    ? [(xMin + radici[0]) / 2, (radici[0] + radici[1]) / 2, (radici[1] + xMax) / 2]\n    : radici.length === 1\n      ? [(xMin + xv) / 2, (xv + xMax) / 2]\n      : [xv];\n\n  const segni = puntiTest.map((x) =&gt; {\n    const val = A * x * x + B * x + C;\n    return {\n      x,\n      // Sposta il testo fisicamente sopra (+0.22 * yMax) o sotto (-0.22 * yMax) rispetto all'asse y = 0\n      y: val &gt; 0 ? yMax * 0.22 : -yMax * 0.22,\n      label: val &gt; 0 ? \"+\" : \"-\",\n      colore: val &gt; 0 ? \"seagreen\" : \"crimson\"\n    };\n  });\n\n  const fmt = (n) =&gt; Number.isInteger(n) ? `${n}` : n.toFixed(2);\n\n  return Plot.plot({\n    width: 280,\n    height: 160,\n    marginTop: 22,\n    marginBottom: 22,\n    marginLeft: 15,\n    marginRight: 15,\n    x: { axis: null, domain: [xMin, xMax] },\n    y: { axis: null, domain: [-yMax, yMax] },\n    marks: [\n      // 1. Asse x di riferimento\n      Plot.ruleY([0], { stroke: \"#666\", strokeWidth: 1.2 }),\n\n      // 2. Parabola Ax^2 + Bx + C\n      Plot.line(\n        d3.range(xMin, xMax, (xMax - xMin) / 100).map((x) =&gt; ({\n          x,\n          y: A * x * x + B * x + C\n        })),\n        { x: \"x\", y: \"y\", stroke: \"steelblue\", strokeWidth: 2 }\n      ),\n\n      // 3. Pallini sulle radici\n      Plot.dot(\n        radici.map((x) =&gt; ({ x, y: 0 })),\n        { x: \"x\", y: \"y\", fill: \"black\", r: 4 }\n      ),\n\n      // 4. Etichette numeriche delle radici spostate tramite coordinate x e y\n      Plot.text(\n        radici.map((x, i) =&gt; ({\n          x: radici.length === 2 ? (i === 0 ? x - spanX * 0.28 : x + spanX * 0.28) : x,\n          y: A &gt; 0 ? -yMax * 0.22 : yMax * 0.22,\n          label: fmt(x)\n        })),\n        {\n          x: \"x\",\n          y: \"y\",\n          text: \"label\",\n          fontSize: 12,\n          fontWeight: \"bold\",\n          fill: \"black\"\n        }\n      ),\n\n      // 5. Segni \"+\" e \"-\" posizionati tramite la coordinata y calcolata\n      Plot.text(segni, {\n        x: \"x\",\n        y: \"y\",\n        text: \"label\",\n        fontSize: 16,\n        fontWeight: \"bold\",\n        fill: \"colore\"\n      })\n    ]\n  });\n}\nfunction schemaSistema(righe, { width = 500 } = {}) {\n  // 1. Raccoglie e ordina tutti i valori unici\n  const valoriSet = new Set();\n  righe.forEach((riga) =&gt; {\n    riga.elementi.forEach((el) =&gt; {\n      if (el.tipo === \"punto\") valoriSet.add(el.x);\n      if (el.tipo === \"intervallo\") {\n        if (el.da !== -Infinity) valoriSet.add(el.da);\n        if (el.a !== Infinity) valoriSet.add(el.a);\n      }\n    });\n  });\n  const valori = Array.from(valoriSet).sort((a, b) =&gt; a - b);\n\n  // Mappa ogni valore numerico su una posizione visiva equidistante (1, 2, 3, ...)\n  const posX = (v) =&gt; {\n    if (v === -Infinity) return 0;\n    if (v === Infinity) return valori.length + 1;\n    return valori.indexOf(v) + 1;\n  };\n\n  // 2. Calcola le zone comuni (intersezione matematica reale)\n  const contiene = (riga, x, includeEstremi = true) =&gt;\n    riga.elementi.some((el) =&gt; {\n      if (el.tipo === \"punto\") return includeEstremi && x === el.x;\n      const okSx = el.da === -Infinity || (el.incDa && includeEstremi ? x &gt;= el.da : x &gt; el.da);\n      const okDx = el.a === Infinity || (el.incA && includeEstremi ? x &lt;= el.a : x &lt; el.a);\n      return okSx && okDx;\n    });\n\n  const xStart = 0;\n  const xEnd = valori.length + 1;\n\n  // Fasce arancioni tra punti consecutivi\n  const puntiConEstremi = [-Infinity, ...valori, Infinity];\n  const fasceIntervallo = [];\n  for (let i = 0; i &lt; puntiConEstremi.length - 1; i++) {\n    const a = puntiConEstremi[i];\n    const b = puntiConEstremi[i + 1];\n    const mid = a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2;\n    if (righe.every((r) =&gt; contiene(r, mid, false))) {\n      fasceIntervallo.push({ x1: posX(a), x2: posX(b) });\n    }\n  }\n\n  // Barre arancioni per singoli punti isolati comuni\n  const fascePunto = valori\n    .filter(\n      (v) =&gt;\n        righe.every((r) =&gt; contiene(r, v, true)) &&\n        !fasceIntervallo.some((f) =&gt; posX(v) &gt;= f.x1 && posX(v) &lt;= f.x2)\n    )\n    .map((v) =&gt; posX(v));\n\n  // 3. Prepara segmenti e pallini usando le posizioni equidistanti\n  const n = righe.length;\n  const yTop = 0;\n  const yBottom = -(n + 0.6);\n\n  const segmenti = [];\n  const pallini = [];\n  righe.forEach((riga, idx) =&gt; {\n    const y = -(idx + 1);\n    riga.elementi.forEach((el) =&gt; {\n      if (el.tipo === \"punto\") {\n        pallini.push({ x: posX(el.x), y, pieno: true });\n      } else {\n        const x1 = posX(el.da);\n        const x2 = posX(el.a);\n        segmenti.push({ x1, x2, y });\n        if (el.da !== -Infinity) pallini.push({ x: x1, y, pieno: !!el.incDa });\n        if (el.a !== Infinity) pallini.push({ x: x2, y, pieno: !!el.incA });\n      }\n    });\n  });\n\n  return Plot.plot({\n    width,\n    height: 75 + n * 42,\n    marginTop: 28,\n    marginBottom: 15,\n    marginLeft: 105,\n    marginRight: 35,\n    x: { axis: null, domain: [-0.4, xEnd + 0.5] },\n    y: { axis: null, domain: [yBottom, 0.9] },\n    marks: [\n      // Fasce arancioni (intervalli comuni)\n      Plot.rect(fasceIntervallo, {\n        x1: \"x1\", x2: \"x2\", y1: yBottom, y2: yTop,\n        fill: \"orange\", fillOpacity: 0.25\n      }),\n      // Barre arancioni (punti isolati comuni)\n      Plot.link(fascePunto.map((px) =&gt; ({ x: px, y1: yBottom, y2: yTop })), {\n        x1: \"x\", y1: \"y1\", x2: \"x\", y2: \"y2\",\n        stroke: \"orange\", strokeWidth: 4, strokeOpacity: 0.45\n      }),\n      // Guide verticali tratteggiate sui valori\n      Plot.link(valori.map((v) =&gt; ({ x: posX(v), y1: yBottom, y2: yTop })), {\n        x1: \"x\", y1: \"y1\", x2: \"x\", y2: \"y2\",\n        stroke: \"#bbb\", strokeDasharray: \"3,3\"\n      }),\n      // Retta reale in alto (senza tacche!)\n      Plot.link([{ x1: xStart, y1: yTop, x2: xEnd, y2: yTop }], {\n        x1: \"x1\", y1: \"y1\", x2: \"x2\", y2: \"y2\",\n        stroke: \"black\", strokeWidth: 1.5\n      }),\n      // Puntini a sinistra, freccia e \"x\" a destra\n      Plot.text(\n        [\n          { x: xStart - 0.18, y: yTop + 0.05, t: \"…\" },\n          { x: xEnd, y: yTop, t: \"▶\" },\n          { x: xEnd + 0.28, y: yTop, t: \"x\" }\n        ],\n        { x: \"x\", y: \"y\", text: \"t\", fontSize: 13, fontWeight: \"bold\" }\n      ),\n      // Valori numerici sopra la retta\n      Plot.text(valori.map((v) =&gt; ({ x: posX(v), y: yTop + 0.45, t: String(v) })), {\n        x: \"x\", y: \"y\", text: \"t\", fontSize: 12, fontWeight: \"bold\"\n      }),\n      // Etichette delle condizioni a sinistra\n      Plot.text(\n        righe.map((r, i) =&gt; ({ x: xStart - 0.45, y: -(i + 1), t: r.etichetta })),\n        { x: \"x\", y: \"y\", text: \"t\", textAnchor: \"end\", fontSize: 12 }\n      ),\n     // Segmenti continui (condizione vera)\n      Plot.link(segmenti, {\n        x1: \"x1\", y1: \"y\", x2: \"x2\", y2: \"y\",\n        stroke: \"steelblue\", strokeWidth: 3\n      }),\n      // Pallini pieni e vuoti\n      Plot.dot(pallini, {\n        x: \"x\", y: \"y\",\n        fill: (d) =&gt; (d.pieno ? \"steelblue\" : \"white\"),\n        stroke: \"steelblue\", strokeWidth: 2, r: 4.5\n      })\n    ]\n  });\n}\nPer capire come affrontare le disequazioni irrazionali, dobbiamo prima studiare la funzione y=\\sqrt(x).\nviewof a = Inputs.range([-3, 3], { value: 0, step: 1, \nlabel: \"y=x+ :\" })\n\nviewof k = Inputs.range([-3, 3], { value: 1, step: 1, \nlabel: \"k= :\" })\n\nviewof segno = Inputs.radio([\"&lt;\", \"≤\", \"&gt;\", \"≥\"], { value: \"&gt;\", label: \"Disequazione:\" })\n\n\n//dati\nsol = (k^2-a)  //soluzione\n\nPlot.plot({\ntitle: `Disequazione: √(x ${a &gt;= 0 ? \"+\" : \"-\"} ${Math.abs(a)}) ${segno} ${k}`,  \n  width: 600,\n  height: 300,\n  marginLeft: 40,\n  marginRight: 20,  \n  x: { label: \"x\", grid: true, domain: [-3, 10] },\n  y: { label: \"y\", grid: true, domain: [-3, 10] },\n  marks: [\n    // 1. Disegna gli assi cartesiani passanti per lo zero\n    Plot.ruleY([0]), // Asse x (retta orizzontale y = 0)\n    Plot.ruleX([0]), // Asse y (retta verticale x = 0)\n\n    // 2. Segmento roro del dominio sull'asse x da (-a, 0) a (10, 0)\n    Plot.link([{ x1: -a, y1: 0, x2: 10, y2: 0 }], {\n      x1: \"x1\",\n      y1: \"y1\",\n      x2: \"x2\",\n      y2: \"y2\",\n      stroke: \"gold\",\n      strokeWidth: 4,\n      strokeDasharray: \"5,5\"\n    }),\n\n    // 3. La  curva \n    Plot.line(\n      d3.range(-3, 10, 0.1).map((x) =&gt; ({ x, y: Math.sqrt(x + a) })),\n      { x: \"x\", y: \"y\", stroke: \"steelblue\", strokeWidth: 4 }\n    ),\n\n    // 4. Retta verde altezza k \n    Plot.ruleY([k],{\n      stroke: \"green\",\n      strokeWidth: 4,\n    }), // Retta  y=k (retta orizzontale y =k, se a trattini strokeDasharray: \"5,5\"\n\n    // 5. Semiretta soluzione lungo y = k\n    Plot.link(\n      (() =&gt; {\n        const isMaggiore = segno === \"&gt;\" || segno === \"≥\";\n        // Se k &lt; 0: se cerchiamo &gt; k vale tutto il dominio [-a, 10]; se cerchiamo &lt; k nessuna soluzione []\n        if (k &lt; 0) return [];\n        \n        // Se k &gt;= 0: a destra dell'intersezione per &gt;, a sinistra (fino a -a) per &lt;\n        const xInt = k * k - a;\n        return isMaggiore\n          ? [{ x1: xInt, y1: k, x2: 10, y2: k }]\n          : [{ x1: -a, y1: k, x2: xInt, y2: k }];\n      })(),\n      {\n        x1: \"x1\",\n        y1: \"y1\",\n        x2: \"x2\",\n        y2: \"y2\",\n        stroke: \"crimson\",\n        strokeWidth: 4\n      }\n    ),\n\n    // Pallino giallo pieno all'inizio del dominio (-a, 0)\n    Plot.dot([{ x: -a, y: 0 }], {\n      x: \"x\",\n      y: \"y\",\n      fill: \"gold\",        // Giallo pieno ben visibile su sfondo bianco\n      stroke: \"goldenrod\", // Bordino leggermente più scuro per definirlo bene\n      strokeWidth: 1.5,\n      r: 5\n    }),\n\n    \n    // 6. Pallino sull'intersezione (pieno se ≤ o ≥, vuoto se &lt; o &gt;)\n    Plot.dot(\n      k &gt;= 0 ? [{ x: k * k - a, y: k }] : [],\n      {\n        x: \"x\",\n        y: \"y\",\n        fill: (segno === \"≤\" || segno === \"≥\") ? \"crimson\" : \"white\",\n        stroke: \"crimson\",\n        strokeWidth: 2.5,\n        r: 5\n      }\n    ),\n\n    // Pallino giallo pieno sull'estremo sinistro (-a, k) solo se k &gt;= 0 e segno è &lt; o ≤\n    Plot.dot(\n      (k &gt;= 0 && (segno === \"&lt;\" || segno === \"≤\")) ? [{ x: -a, y: 0 }] : [],\n      {\n        x: \"x\",\n        y: \"y\",\n        fill: \"crimson\",\n        stroke: \"white\",\n        strokeWidth: 1.5,\n        r: 5\n      }\n    ),\n   \n  ]\n})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPlot.plot({\n  title: `Disequazione associata: x ${a &gt;= 0 ? \"+\" : \"-\"} ${Math.abs(a)} ${segno} ${k * k}`,\n  width: 600,\n  height: 300,\n  marginLeft: 40,\n  marginRight: 20,\n  x: { label: \"x\", grid: true, domain: [-3, 10] },\n  y: { label: \"y\", grid: true, domain: [-3, 16] }, // Arriva a 16 perché se k=4, k^2=16!\n  marks: [\n    // 1. Assi cartesiani\n    Plot.ruleY([0]),\n    Plot.ruleX([0]),\n\n    // 2. La retta y = x + a (tracciata su tutto il dominio [-3, 10])\n    Plot.line(\n      [\n        { x: -3, y: -3 + a },\n        { x: 10, y: 10 + a }\n      ],\n      { x: \"x\", y: \"y\", stroke: \"steelblue\", strokeWidth: 4 }\n    ),\n\n    // 3. La retta orizzontale y = k^2\n    Plot.ruleY([k * k], {\n      stroke: \"green\",\n      strokeWidth: 4,\n    }),\n\n    \n    // 3: Semiretta nera soluzione lungo y = k^2 (solo se k &gt;= 0 e rispettando x &gt;= -a)\n    Plot.link(\n      (() =&gt; {\n        if (k &lt; 0) return []; // Se k &lt; 0 nessuna soluzione per la disequazione irrazionale\n\n        const isMaggiore = segno === \"&gt;\" || segno === \"≥\";\n        const xInt = k * k - a;\n        return isMaggiore\n          ? [{ x1: xInt, y1: k * k, x2: 10, y2: k * k }]\n          : [{ x1: -3, y1: k * k, x2: xInt, y2: k * k }];\n      })(),\n      {\n        x1: \"x1\",\n        y1: \"y1\",\n        x2: \"x2\",\n        y2: \"y2\",\n        stroke: \"black\",\n        strokeWidth: 2,\n      }\n    ),\n\n    // 4. Pallino rosso sull'intersezione (k^2 - a, k^2)\n    Plot.dot([{ x: k * k - a, y: k * k }], {\n      x: \"x\",\n      y: \"y\",\n      fill: (segno === \"≤\" || segno === \"≥\") ? \"black\" : \"white\",\n      stroke: \"black\",\n      strokeWidth: 2.5,\n      r: 5\n    }),\n\n\n   // 2. Segmento nero del dominio sull'asse x da (-a, 0) a (10, 0)\n    Plot.link([{ x1: -a, y1: 0, x2: 10, y2: 0 }], {\n      x1: \"x1\",\n      y1: \"y1\",\n      x2: \"x2\",\n      y2: \"y2\",\n      stroke: \"black\",\n      strokeWidth: 4,\n    }),\n\n\n  // Pallino nero pieno all'inizio del dominio (-a, 0)\n    Plot.dot([{ x: -a, y: 0 }], {\n      x: \"x\",\n      y: \"y\",\n      fill: \"black\",\n      stroke: \"black\",\n      strokeWidth: 1.5,\n      r: 5\n    }),\n\n   //Disegno il rettangolo arancione\n   // Rettangolo arancione che evidenzia l'intersezione tra dominio (y=0) e condizione (y=k^2)\n    Plot.rect(\n      (() =&gt; {\n        if (k &lt; 0) return []; // Nessuna soluzione per k &lt; 0\n\n        const isMaggiore = segno === \"&gt;\" || segno === \"≥\";\n        const xInt = k * k - a;\n        return isMaggiore\n          ? [{ x1: xInt, x2: 10, y1: 0, y2: k * k }]\n          : [{ x1: -a, x2: xInt, y1: 0, y2: k * k }];\n      })(),\n      {\n        x1: \"x1\",\n        x2: \"x2\",\n        y1: \"y1\",\n        y2: \"y2\",\n        fill: \"orange\",\n        fillOpacity: 0.25 // Semitrasparente così lascia leggere griglia, rette e pallini!\n      }\n    ),\n  ]\n})",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#come-funziona",
+    "href": "schemi/DisequazioniIrrazionali.html#come-funziona",
+    "title": "Risolvere una disequazione di secondo grado",
+    "section": "Come funziona",
+    "text": "Come funziona\n\nIl blocco ​{ojs} usa Observable JavaScript, che Quarto esegue nativamente nel browser: non serve includere script extra.\nviewof k = Inputs.range(...) crea lo slider e rende k reattivo: ogni volta che lo muovi, il grafico si ridisegna.\nAttenzione: il blocco del grafico non è assegnato a una variabile ({ ... }, non plot = { ... }). In Observable JS una cella assegnata a un nome viene calcolata ma NON disegnata; solo le celle senza nome (o con display(fig)) vengono mostrate. Se il tuo grafico “non dà errori ma non si vede”, è quasi sempre questo.\nL’intersezione di y = k con y = √x si ha per x₀ = k² (evidenziata con il punto arancione).\nIl segmento rosso spesso è disegnato sull’asse x da x₀ fino al bordo del grafico.",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione di secondo grado"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#varianti",
+    "href": "schemi/DisequazioniIrrazionali.html#varianti",
+    "title": "Risolvere una disequazione di secondo grado",
+    "section": "Varianti",
+    "text": "Varianti\n\nRange diverso: cambia xmax e il dominio dello slider [0, 10].\nColore sotto il grafico invece del solo asse: sostituisci il segno rosso con Plot.area([{x: x0, y: 0}, {x: xmax, y: 0}], {fill: \"crimson\", fillOpacity: 0.2}) (combinato con una linea a y = 0).",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione di secondo grado"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-bx",
+    "href": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-bx",
+    "title": "Risolvere una disequazione di irrazionale",
+    "section": "Equazione \\sqrt{A(x)} > B(x)",
+    "text": "Equazione \\sqrt{A(x)} &gt; B(x)\nSe B(x) &lt; 0, l’equazione è sempre soddisfatta, quindi tutte le soluzioni del sistema: \n\\begin{cases}\nB(x) &lt;0 \\\\\nA(x)  \\geq 0\n\\end{cases}\n sono soluzione.\nSe B(x) \\geq 0, anche il risultato di questo sistema è soluzione:\n\n\\begin{cases}\nB(x) \\geq 0 \\\\\n\\color{lightgray}{A(x) \\geq 0}  \\\\\nA(x) &gt; B(x)^2\n\\end{cases}\n\nMettendo tutto insieme: \n\\begin{cases}\nB(x) &lt; 0 \\\\\nA(x)  \\geq 0\n\\end{cases}\n\\lor\n\\begin{cases}\nB(x)  \\geq 0 \\\\\nA(x) &gt; B(x)^2\n\\end{cases}",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione di irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-bx-1",
+    "href": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-bx-1",
+    "title": "Risolvere una disequazione di irrazionale",
+    "section": "Equazione \\sqrt{A(x)} < B(x)",
+    "text": "Equazione \\sqrt{A(x)} &lt; B(x)\nIn questo caso abbiamo soluzione solo se B(x) \\geq 0. \n\\begin{cases}\nB(x) \\geq 0 \\\\\nA(x) \\geq 0 \\\\\nA(x) &lt; B(x)^2\n\\end{cases}",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione di irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-geq-bx",
+    "href": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-geq-bx",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "Equazione \\sqrt{A(x)} \\geq B(x)",
+    "text": "Equazione \\sqrt{A(x)} \\geq B(x)\n\n\\begin{cases}\nB(x) &lt; 0 \\\\\nA(x)  \\geq 0\n\\end{cases}\n\\lor\n\\begin{cases}\nB(x)  \\geq 0 \\\\\nA(x) \\color{blue}{\\geq} B(x)^2\n\\end{cases}",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-leq-bx",
+    "href": "schemi/DisequazioniIrrazionali.html#equazione-sqrtax-leq-bx",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "Equazione \\sqrt{A(x)} \\leq  B(x)",
+    "text": "Equazione \\sqrt{A(x)} \\leq  B(x)\nIn questo caso abbiamo soluzione solo se B(x) \\geq 0. \n\\begin{cases}\nB(x) \\geq 0 \\\\\nA(x) \\color{blue}{\\geq} 0 \\\\\nA(x) \\leq B(x)^2\n\\end{cases}",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-lesseqgtr-k-con-k-costante",
+    "href": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-lesseqgtr-k-con-k-costante",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "Disequazione \\sqrt{A(x)} \\lesseqgtr k con k costante",
+    "text": "Disequazione \\sqrt{A(x)} \\lesseqgtr k con k costante\nCiò significa che se confronto la radice di un’espressione con una costante k, posso studiare:\nA(x) &gt; k\n\\begin{cases}\nk &gt; 0 & A(x) &gt; k^2  \\\\\nk  = 0      &  \\forall x \\in \\mathbb{D} - \\{x_1\\}  \\text{ con } A(x_1) = 0 \\\\\nk &lt; 0       & \\forall x \\in \\mathbb{D}\n\\end{cases}\nA(x) = k\n\\begin{cases}\nk &gt; 0 & A(x) = k^2 \\text{ in }   \\mathbb{D}\\\\\nk  = 0      &  A(x_1) = 0  \\\\\nk &lt; 0       & \\nexists x \\in \\mathbb{R}\n\\end{cases}\nA(x) &lt; k\n\\begin{cases}\nk &gt; 0  & A(x) &lt; k^2 \\text{ in }  \\mathbb{D} \\\\\nk  = 0 &  A(x) &lt; 0   \\text{ in } \\mathbb{D}\\\\\nk &lt; 0  & \\nexists x \\in \\mathbb{R}\n\\end{cases}\nCosa significa in \\mathbb{D}? Significa che una soluzione (o un intervallo di soluzioni) deve verificare sia la condizione indicata, che la condizione di esistenza della radice cioè A(x) &gt; 0. Si indica con la parentesi graffa.\nPer k&gt;0 e A(x) &lt; k: \n\\begin{cases}\nA(x) &lt;k^2 \\\\\nA(x)  \\geq 0\n\\end{cases}\n\nInvece per k&gt;0 e A(x) &gt; k: \n\\begin{cases}\nA(x) &gt;k^2 \\\\\n\\color{lightgray}{A(x) \\geq 0}\n\\end{cases}\n La seconda disequazione è inutile perché k^2 è sicuramente maggiore di 0.\n\n\n\n\n\n\nEsempio: \\sqrt{x^2 - 16}&gt; 3\n\n\n\n\n\nIn questo caso\n\nA(x)=x^2-16\nil segno è &gt;\nk=3&gt;0.\n\nDallo schema deduciamo che dobbiamo risolvere il sistema:\n\\begin{cases}\n\\color{gray}{x^2-16 \\geq 0} \\\\\nx^2-16 &gt; 3^2\n\\end{cases}\nCome si vede, la prima disequazione non è necessaria.\nx^2-16 &gt; 9 Studio l’equazione associata: x^2 = 9+16 x^2 = 25 x= 5 \\lor x=-5\n\nschemaParabola(1, 0, -25)\n\n\n\n\n\n\nIl risultato è quindi: x &lt; -5 \\lor x&gt; 5\n\n\n\n\n\n\n\n\n\nEsempio: \\sqrt{x^2 +x} &lt; 2\\sqrt{3}\n\n\n\n\n\n\\begin{cases}\nx^2 +x \\geq 0 \\\\\nx^2 +x &lt; (2\\sqrt{3})^2\n\\end{cases} Per la prima, x^2 +x \\geq 0 prima studio l’equazione associata: x^2 +x = 0 x (x +1) = 0 x=0 \\land x=-1\n\nschemaParabola(1, 1, 0)\n\n\n\n\n\n\n\\color{blue}{x \\leq -1 \\lor x  \\geq 0} Per la seconda, x^2 +x  &lt; 12 studio ancora l’equazione associata: x^2 +x  = 12 x^2 +x -12 = 0 \\Delta = 1^2-4 \\cdot 1 \\cdot (-12)=1+48= 49 x_1= \\frac{-1+\\sqrt{49}}{2}= \\frac{-1+7}{2}=3 x_2= \\frac{-1-\\sqrt{49}}{2}= \\frac{-1-7}{2}=-4\n\nschemaParabola(1, 1, -12)\n\n\n\n\n\n\n\\color{blue}{x&lt;-4 \\lor x &gt;3}\nAdesso, trovo l’intersezione fra i risultati: \\begin{cases}\n    x \\leq -1 \\lor x  \\geq 0\\\\\n    x&lt;-4 \\lor x &gt;3\n    \\end{cases}\n\nschemaSistema([\n  {\n    etichetta: \"x &lt; -1 ∨ x &gt; 0\",\n    elementi: [\n      { tipo: \"intervallo\", da: -Infinity, a: -1, incA: true },\n      { tipo: \"intervallo\", da: 0, a: Infinity, incDa: true }\n    ]\n  },\n  {\n    etichetta: \"-4 &lt; x &lt; 3\",\n    elementi: [\n      { tipo: \"intervallo\", da: -4, a: 3, incDa: false, incA: false }\n    ]\n  }\n])\n\n\n\n\n\n\nIl risultato finale sarà -4&lt;x \\leq-1 \\lor 0 \\leq x &lt;3",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-bx",
+    "href": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-bx",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "Disequazione \\sqrt{A(x)} > B(x)",
+    "text": "Disequazione \\sqrt{A(x)} &gt; B(x)\nSe B(x) &lt; 0, l’equazione è sempre soddisfatta, quindi tutte le soluzioni del sistema: \n\\begin{cases}\nB(x) &lt;0 \\\\\nA(x)  \\geq 0\n\\end{cases}\n sono soluzione.\nSe B(x) \\geq 0, anche il risultato di questo sistema è soluzione:\n\n\\begin{cases}\nB(x) \\geq 0 \\\\\n\\color{lightgray}{A(x) \\geq 0}  \\\\\nA(x) &gt; B(x)^2\n\\end{cases}\n\nMettendo tutto insieme: \n\\begin{cases}\nB(x) &lt; 0 \\\\\nA(x)  \\geq 0\n\\end{cases}\n\\lor\n\\begin{cases}\nB(x)  \\geq 0 \\\\\nA(x) &gt; B(x)^2\n\\end{cases}\n\n\n\n\n\n\n\nEsempio: \\sqrt{4-x^2} &gt; 2x+4\n\n\n\n\n\nIn questo caso:\n\nA(x) =4-x^2;\nIl segno è &gt;;\nB(x) =2x+4.\n\nQuindi dobbiamo prima cercare la zona nella quale B(x) &lt; 0, ma x appartiene al dominio: \n\\begin{cases}\n2x+4 &lt;0 \\\\\n4-x^2 \\geq 0\n\\end{cases}\n\nLa prima è un’equazione di primo grado: \\begin{align*}\n2x+4&&lt; 0\\\\\n  2x&&lt; -4\\\\\n\\frac{2x}{2}&&lt; -\\frac{4}{2}\\\\\n  x&&lt; -2\n\\end{align*}\n La seconda è di secondo grado, quindi prima risolvo l’equazione associata: 4 -x^2 = 0 x =-2 \\land x=2 Poi risolvo la disequazione, ricordando che a, il coefficiente di x^2 è negativo:\n\nschemaParabola(-1, 0, 4)\n\n\n\n\n\n\n-2 \\leq x \\leq 2 Quindi, facendo l’intersezione fra gli intervalli: \n\\begin{cases}\nx&lt; -2 \\\\\n-2 \\leq x \\leq 2\n\\end{cases}\n\n\nschemaSistema([\n  {\n    etichetta: \"x &lt; -2 \",\n    elementi: [\n      { tipo: \"intervallo\", da: -Infinity, a: -2, incA: false },\n    ]\n  },\n  {\n    etichetta: \"-2 ≤ x ≤ 2\",\n    elementi: [\n      { tipo: \"intervallo\", da: -2, a: 2, incDa: true, incA: true }\n    ]\n  }\n])\n\n\n\n\n\n\nQuindi non ci sono soluzioni (-2 appartiene solo al secondo intervallo).\nDobbiamo investigare poi quando il termine destro è maggiore di 0, ma il termine sinistro è maggiore di esso.\n\n\\begin{cases}\n2x+4 \\geq 0\\\\\n4-x^2 &gt; (2x+4)^2\n\\end{cases}\n\nDalla discussione di prima:  2x+4 \\geq 0 \\implies x \\geq -2\nLe seconda disequazione \\begin{align*}\n4-x^2&&gt;\\left(2x+4\\right)^2\\\\\n4-x^2&&gt;4x^2+16x+16\\\\\n  +4-x^2-4x^2&&gt;16x+16\\\\\n4-5x^2&&gt;16x+16\\\\\n-16x -5x^2+4 &&gt;16\\\\\n  -16x-5x^2+4-16&&gt;0\\\\\n-16x-5x^2-12&&gt;0\\\\\n16x+5x^2+12&&lt;0 \\text{⚠️  Inversione del segno}\\\\\n  5x^2+16x+12&&lt;0\\\\\n\\end{align*}\nEssendo una disequazione di secondo grado, prima risolvo l’equazione associata:  5x^2+16x+12=0 \\\\\n\\Delta=16^2-4 \\cdot 5 \\cdot 12=16\\\\\nx=\\frac{-16\\pm \\sqrt{16}}{10}\\\\\nx_1=\\frac{-16+4}{10}=\\frac{-12}{10}=-\\frac{6}{5} \\\\\nx_2=\\frac{-16-4}{10}=\\frac{-20}{10}=-2\nDisegno il grafico(-\\frac{6}{5}=-1,20 nella rappresentazione grafica)):\n\nschemaParabola(5, 16, 12)\n\n\n\n\n\n\nLa soluzione sarà: -2 \\leq x \\leq -\\frac{6}{5}\nDobbiamo intersecare gli intervalli: \n\\begin{cases}\nx \\geq -2\\\\\n-2 \\leq x \\leq -\\frac{6}{5}\n\\end{cases}\n\n\nschemaSistema([\n  {\n    etichetta: \"x ≥ -2 \",\n    elementi: [\n      { tipo: \"intervallo\", da: -2 , a: Infinity, incDa: true },\n    ]\n  },\n  {\n    etichetta: \"-2 ≤ x ≤ -6/5\",\n    elementi: [\n      { tipo: \"intervallo\", da: -2, a: -1.2, incDa: true, incA: true }\n    ]\n  }\n])\n\n\n\n\n\n\nQuindi la soluzione della disequazione, ricordando che la parte con B(x) &lt;0 è impossibile è:\n-2 \\leq x \\leq -\\frac{6}{5}",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
+  },
+  {
+    "objectID": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-bx-1",
+    "href": "schemi/DisequazioniIrrazionali.html#disequazione-sqrtax-bx-1",
+    "title": "Risolvere una disequazione irrazionale",
+    "section": "Disequazione \\sqrt{A(x)} < B(x)",
+    "text": "Disequazione \\sqrt{A(x)} &lt; B(x)\nIn questo caso abbiamo soluzione solo se B(x) \\geq 0. \n\\begin{cases}\nB(x) \\geq 0 \\\\\nA(x) \\geq 0 \\\\\nA(x) &lt; B(x)^2\n\\end{cases}\n\n\n\n\n\n\n\nEsempio: \\sqrt{x+1} &lt; 5-x\n\n\n\n\n\nIn questo caso:\n\nA(x) =x+1;\nIl segno è &lt;;\nB(x) =5-x.\n\nDobbiamo studiare:\n\nquando A(x) \\geq 0\nx+1 \\geq 0 \\implies x \\geq -1\nquando B(x)\\geq 0\n\n 5-x \\geq 0 \\implies -x \\geq -5 \\implies x \\leq 5 \n\nquando A(x) &gt; B(x)^2\n\n\\begin{align*}\nx+1&&gt;(5-x)^2\\\\\n\nx+1 &&gt; 25-10x+x^2\\\\\n\n-x^2 +10x + x+1- 25& &gt; 0\\\\\n\n-x^2 +11x -24& &gt; 0\\\\\n\nx^2 - 11x + 24& &lt; 0\\\\\n\n\n\\end{align*}\nEssendo un’equazione di primo grado, studio prima l’equazione associata: x^2 -11x +24 = 0\n\\Delta =11^2-4\\cdot 1\\cdot -24 = 121 -96 = 25 x_{1,2}=\\frac{11\\pm \\sqrt{25}}{2\\cdot 1}\nx_1= \\frac{11+5}{2}=\\frac{16}{2} = 8\nx_2= \\frac{11-5}{2}=\\frac{6}{2} = 3\n\nschemaParabola(1, -11, +24)\n\n\n\n\n\n\nQuindi la soluzione è 3&lt;x&lt;8\nQuindi la soluzione è l’intersezione\n\n\\begin{cases}\nx \\geq -1 \\\\\nx \\leq 5 \\\\\n3&lt;x&lt;8\n\\end{cases}\n\n\nschemaSistema([\n  {\n    etichetta: \"x ≥ -1 \",\n    elementi: [\n      { tipo: \"intervallo\", da: -1 , a: Infinity, incDa: true },\n    ]\n  },\n  {\n    etichetta: \"x ≤ 5 \",\n    elementi: [\n      { tipo: \"intervallo\", da: -Infinity , a: 5, incA: true },\n    ]\n  },\n  {\n    etichetta: \"3 &lt; x &lt; 8\",\n    elementi: [\n      { tipo: \"intervallo\", da: 3, a: 8, incDa: false, incA: false }\n    ]\n  }\n])\n\n\n\n\n\n\nQuindi la soluzione è:\n3&lt;x \\leq 5\n⚠️ il pallino del 3 è vuoto, quello del 5 pieno!",
+    "crumbs": [
+      "Schemi",
+      "Risolvere una disequazione irrazionale"
+    ]
   }
 ]

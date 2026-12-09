@@ -3,6 +3,7 @@ project:
 lang: it
 resources:
   - simulazioni/
+  - "helper/*"
 website:
   title: "Ragioniamoci!"
   navbar:
@@ -26,7 +27,17 @@ website:
       - text: Schemi
         href: schemi/Equa.qmd  
       - text: Simulazioni 
-        href: simulazioni/laboratorio_dei_colori.html
+        menu:
+          - text: Equazioni banali  
+            href: helper/banali.html
+          - text: Equazioni banali  con frazione
+            href: helper/BanaliFrazioni.html
+          - text: Equazioni facili
+            href: helper/Facili.html
+          - text: Equazioni facili con frazione
+            href: helper/FaciliFrazione.html
+          - text: Laboratorio dei colori
+            href: simulazioni/laboratorio_dei_colori.html
   sidebar:
     - id: schemi-sidebar
       title: Schemi
