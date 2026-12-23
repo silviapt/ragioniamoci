@@ -1,0 +1,346 @@
+---
+title: "Raccoglimento a Colori"
+format:
+  html:
+    toc: false
+    page-layout: article
+---
+
+```{=html}
+<style>
+  .rc-app {
+    --rc-c1: #fde047; /* Giallo */
+    --rc-c2: #86efac; /* Verde */
+    --rc-c3: #93c5fd; /* Blu */
+    --rc-c4: #f9a8d4; /* Rosa */
+    --rc-err: #dc2626;
+    --rc-ok: #16a34a;
+    margin: 1.5rem 0;
+    user-select: none;
+  }
+
+  .rc-controls, .rc-toolbar, .rc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .rc-toolbar {
+    background: var(--bs-light, #f1f5f9);
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+  }
+
+  .rc-color-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .rc-color-btn.active {
+    border-color: #0f172a;
+    transform: scale(1.12);
+  }
+
+  .rc-board {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.8rem 1rem;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #fcfcfd;
+    margin-bottom: 1rem;
+  }
+
+  .rc-type {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+  }
+
+  .rc-orig {
+    font-size: 1.8rem;
+  }
+
+  .rc-expr {
+    font-size: 2.3rem;
+    font-family: "STIX Two Math", "Latin Modern Math", "Liberation Serif", Georgia, serif;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .rc-term {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.45rem;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+  }
+
+  .rc-op {
+    margin: 0 0.45rem;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .rc-tok {
+    padding: 0.08rem 0.25rem;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+  }
+  .rc-tok:hover { background-color: #e2e8f0; }
+  .rc-tok.dot { cursor: default; padding: 0 0.08rem; }
+  .rc-tok.dot:hover { background-color: transparent; }
+
+  .rc-tok.hl-1 { background-color: var(--rc-c1); }
+  .rc-tok.hl-2 { background-color: var(--rc-c2); }
+  .rc-tok.hl-3 { background-color: var(--rc-c3); }
+  .rc-tok.hl-4 { background-color: var(--rc-c4); }
+  .rc-tok.err  { border-color: var(--rc-err); box-shadow: 0 0 0 2px rgba(220,38,38,.2); }
+
+  .rc-var { font-style: italic; padding-right: 0.06em; }
+
+  .rc-step {
+    display: none;
+    font-size: 1.7rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 10px;
+    background: #eff6ff;
+    border-left: 5px solid var(--bs-primary, #2563eb);
+  }
+  .rc-step.visible { display: block; }
+
+  .rc-feedback {
+    display: none;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .rc-feedback.show { display: block; }
+  .rc-feedback.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .rc-feedback.ko { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+  .rc-hint { color: #475569; font-style: italic; margin-bottom: 1rem; }
+</style>
+
+<div class="rc-app">
+  <div class="rc-controls">
+    <select id="rcSelect" class="form-select" style="width:auto;"></select>
+    <button class="btn btn-outline-secondary" onclick="rcClear()">Pulisci colori</button>
+  </div>
+
+  <div class="rc-toolbar">
+    <strong>Scegli il tuo colore preferito:</strong>
+    <button class="rc-color-btn active" style="background: var(--rc-c1);" data-color="hl-1" title="Giallo"></button>
+    <button class="rc-color-btn" style="background: var(--rc-c2);" data-color="hl-2" title="Verde"></button>
+    <button class="rc-color-btn" style="background: var(--rc-c3);" data-color="hl-3" title="Blu"></button>
+    <button class="rc-color-btn" style="background: var(--rc-c4);" data-color="hl-4" title="Rosa"></button>
+    <button class="btn btn-sm btn-outline-dark" id="rcEraser" onclick="rcSetColor('eraser')">Gomma</button>
+  </div>
+
+  <div class="rc-board">
+    <div class="rc-type" id="rcType"></div>
+    <div class="rc-orig" id="rcOrig"></div>
+    <div class="rc-expr" id="rcExpr"></div>
+    <div class="rc-step" id="rcStep1"></div>
+    <div class="rc-step" id="rcStep2"></div>
+  </div>
+
+  <div class="rc-feedback" id="rcFeedback"></div>
+  <div class="rc-hint" id="rcHint"></div>
+
+  <div class="rc-actions">
+    <button class="btn btn-dark" onclick="rcCheck()">✓ Controlla colori</button>
+    <div style="margin-left:auto; display:flex; gap:0.5rem;">
+      <button class="btn btn-primary" id="rcNextStep" onclick="rcReveal()">Mostra Passaggio 1</button>
+      <button class="btn btn-outline-primary" onclick="rcNext()">Prossimo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Il tuo file esercizi.js nella stessa cartella -->
+<script src="../helper/esercizi.js"></script>
+
+<script>
+  let rcIdx = 0;
+  let rcColor = "hl-1";
+  let rcState = 0;
+
+  const formatMath = (s) => s.replace(/([a-zA-Z]+)/g, '<span class="rc-var">$1</span>');
+  const formatStep = (html) => html.replace(/(<[^>]+>)|([a-zA-Z]+)/g, (m, tag, letters) =>
+    tag ? tag : `<span class="rc-var">${letters}</span>`
+  );
+
+  // Usa i colori CSS --rc-c1..c4 anche nei tag HTML già presenti in esercizi.js
+  const fixVars = (html) => html.replace(/var\(--c([1-4])\)/g, 'var(--rc-c$1)');
+
+  const rcSelect = document.getElementById("rcSelect");
+  exercises.forEach((ex, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = ex.title;
+    rcSelect.appendChild(opt);
+  });
+  rcSelect.addEventListener("change", (e) => rcLoad(e.target.value));
+
+  document.querySelectorAll(".rc-color-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".rc-color-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("rcEraser").classList.remove("active");
+      btn.classList.add("active");
+      rcColor = btn.dataset.color;
+    });
+  });
+
+  function rcSetColor(c) {
+    rcColor = c;
+    document.querySelectorAll(".rc-color-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("rcEraser").classList.toggle("active", c === "eraser");
+  }
+
+  function rcHideFeedback() {
+    const fb = document.getElementById("rcFeedback");
+    fb.className = "rc-feedback";
+    fb.textContent = "";
+    document.querySelectorAll(".rc-tok").forEach(el => el.classList.remove("err"));
+  }
+
+  function rcLoad(index) {
+    rcIdx = parseInt(index, 10);
+    rcSelect.value = rcIdx;
+    rcState = 0;
+    const ex = exercises[rcIdx];
+
+    document.getElementById("rcType").textContent = ex.type;
+    const polyText = ex.title.includes(":") ? ex.title.split(":")[1].trim() : ex.title;
+    document.getElementById("rcOrig").innerHTML = formatMath(polyText);
+    document.getElementById("rcHint").textContent = ex.hint;
+    rcHideFeedback();
+
+    const s1 = document.getElementById("rcStep1");
+    const s2 = document.getElementById("rcStep2");
+    s1.classList.remove("visible");
+    s2.classList.remove("visible");
+    s1.innerHTML = fixVars(formatStep(ex.step1));
+    s2.innerHTML = fixVars(formatStep(ex.step2));
+
+    const btn = document.getElementById("rcNextStep");
+    btn.textContent = "Mostra Passaggio 1";
+    btn.disabled = false;
+
+    const container = document.getElementById("rcExpr");
+    container.innerHTML = "";
+    ex.terms.forEach(term => {
+      if (term.op) {
+        const op = document.createElement("span");
+        op.className = "rc-op";
+        op.textContent = term.op;
+        container.appendChild(op);
+      }
+      const div = document.createElement("div");
+      div.className = "rc-term";
+      term.tokens.forEach(item => {
+        const tok = document.createElement("span");
+        tok.innerHTML = formatMath(item.t);
+        if (item.dot) {
+          tok.className = "rc-tok dot";
+        } else {
+          tok.className = "rc-tok";
+          tok.dataset.group = item.g || 0;
+          tok.dataset.color = "";
+          tok.onclick = () => {
+            tok.classList.remove("hl-1", "hl-2", "hl-3", "hl-4", "err");
+            rcHideFeedback();
+            if (rcColor !== "eraser") {
+              tok.classList.add(rcColor);
+              tok.dataset.color = rcColor;
+            } else {
+              tok.dataset.color = "";
+            }
+          };
+        }
+        div.appendChild(tok);
+      });
+      container.appendChild(div);
+    });
+  }
+
+  function rcClear() {
+    document.querySelectorAll(".rc-tok:not(.dot)").forEach(el => {
+      el.className = "rc-tok";
+      el.dataset.color = "";
+    });
+    rcHideFeedback();
+  }
+
+  function rcCheck() {
+    const tokens = Array.from(document.querySelectorAll(".rc-tok:not(.dot)"));
+    tokens.forEach(el => el.classList.remove("err"));
+    let wrong = 0, missing = 0, mismatch = false;
+    const g2c = {}, c2g = {};
+
+    tokens.forEach(el => {
+      const g = parseInt(el.dataset.group, 10);
+      const c = el.dataset.color;
+      if (g === 0 && c !== "") { el.classList.add("err"); wrong++; }
+      else if (g !== 0) {
+        if (c === "") { el.classList.add("err"); missing++; }
+        else {
+          if (g2c[g] && g2c[g] !== c) { mismatch = true; el.classList.add("err"); } else g2c[g] = c;
+          if (c2g[c] && c2g[c] !== g) { mismatch = true; el.classList.add("err"); } else c2g[c] = g;
+        }
+      }
+    });
+
+    const fb = document.getElementById("rcFeedback");
+    if (!wrong && !missing && !mismatch) {
+      fb.textContent = "Ottimo lavoro! Hai evidenziato esattamente tutti i fattori comuni corretti.";
+      fb.className = "rc-feedback show ok";
+    } else {
+      const msgs = [];
+      if (missing) msgs.push(`mancano ${missing} fattori da evidenziare`);
+      if (wrong) msgs.push(`${wrong} fattori evidenziati non sono comuni`);
+      if (mismatch) msgs.push("usa lo stesso colore per lo stesso gruppo e colori diversi per gruppi diversi");
+      fb.textContent = "Controlla i bordi rossi: " + msgs.join(", ") + ".";
+      fb.className = "rc-feedback show ko";
+    }
+  }
+
+  function rcReveal() {
+    const btn = document.getElementById("rcNextStep");
+    if (rcState === 0) {
+      document.getElementById("rcStep1").classList.add("visible");
+      rcState = 1;
+      btn.textContent = "Mostra Risultato Finale";
+    } else if (rcState === 1) {
+      document.getElementById("rcStep2").classList.add("visible");
+      rcState = 2;
+      btn.textContent = "Completato ✓";
+      btn.disabled = true;
+    }
+  }
+
+  function rcNext() {
+    rcLoad((rcIdx + 1) % exercises.length);
+  }
+
+  rcLoad(0);
+</script>
+```
