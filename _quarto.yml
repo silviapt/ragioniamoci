@@ -39,7 +39,7 @@ website:
           - text: Laboratorio dei colori
             href: simulazioni/laboratorio_dei_colori.html
           - text: Raccoglimenti a colori
-            href: simulazioni raccoglimento_colori.qmd
+            href: simulazioni/raccoglimento_colori.qmd
   sidebar:
     - id: schemi-sidebar
       title: Schemi
